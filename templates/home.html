@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Smart Student At-Risk Prediction System{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">ACADEMIC INTELLIGENCE PLATFORM</span>
+    <h1>See student challenges.<br><span>Act before it’s too late.</span></h1>
+    <p>Use machine learning and academic indicators to identify performance categories and support every learner with timely, personalized guidance.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="/predict">Start prediction <span>→</span></a>
+      <a class="btn secondary" href="/analytics">View analytics</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    <div class="insight-card main-insight">
+      <div class="insight-icon">↗</div>
+      <div><small>Model confidence</small><strong>92.4%</strong></div>
+    </div>
+    <div class="insight-card risk-insight">
+      <small>Early intervention</small>
+      <strong>5 risk indicators</strong>
+      <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="overview-metrics" aria-label="Academic overview">
+  <article class="overview-stat">
+    <div class="overview-stat-icon blue">≡</div>
+    <div><small>Total students</small><strong id="overviewStudentCount">—</strong><span class="trend good">+8.4% this term</span></div>
+  </article>
+  <article class="overview-stat">
+    <div class="overview-stat-icon green">↗</div>
+    <div><small>Average marks</small><strong id="overviewAverageMarks">—</strong><span class="trend good">Across all records</span></div>
+  </article>
+  <article class="overview-stat">
+    <div class="overview-stat-icon purple">◎</div>
+    <div><small>Average attendance</small><strong id="overviewAttendance">—</strong><span class="trend neutral">Engagement level</span></div>
+  </article>
+  <article class="overview-stat alert">
+    <div class="overview-stat-icon red">!</div>
+    <div><small>Needs attention</small><strong id="overviewAtRisk">—</strong><span class="trend risk">Intervention advised</span></div>
+  </article>
+</section>
+
+<section class="overview-visual-grid">
+  <article class="card overview-chart-card">
+    <div class="card-title"><div><span>LIVE DISTRIBUTION</span><h3>Student performance</h3></div><a href="/analytics">Explore analytics →</a></div>
+    <div class="overview-donut-wrap"><canvas id="overviewDistribution"></canvas><div class="overview-donut-center"><strong id="overviewSuccessRate">—</strong><span>positive</span></div></div>
+  </article>
+  <article class="card overview-chart-card">
+    <div class="card-title"><div><span>ACADEMIC TREND</span><h3>Performance snapshot</h3></div></div>
+    <canvas id="overviewTrend"></canvas>
+  </article>
+  <article class="card overview-chart-card overview-attention">
+    <div class="card-title"><div><span>INTERVENTION</span><h3>At-risk student status</h3></div></div>
+    <div class="risk-status-row"><a class="risk-ring" href="/records?category=At%20Academic%20Risk" role="img" aria-label="18 percent at risk"><strong id="overviewRiskPercent">18%</strong><span>at risk</span></a><div class="risk-status-copy"><strong>Immediate review</strong><p>Students below the support threshold should receive academic and attendance follow-up.</p><a href="/records?category=At%20Academic%20Risk">View student records →</a></div></div>
+  </article>
+</section>
+
+<section class="overview-system-grid" aria-label="System capabilities">
+  <article class="overview-system-card">
+    <div class="system-card-icon blue">⌁</div>
+    <div>
+      <span class="eyebrow">TEACHER DASHBOARD</span>
+      <h3>Teacher Dashboard</h3>
+      <p>Gives an overview of students requiring support.</p>
+      <a href="/records">View support list <span>→</span></a>
+    </div>
+  </article>
+  <article class="overview-system-card">
+    <div class="system-card-icon purple">◎</div>
+    <div>
+      <span class="eyebrow">EARLY WARNING SYSTEM</span>
+      <h3>Early Warning System</h3>
+      <p>Identifies students who may need support before examinations.</p>
+      <a href="/analytics">View risk analytics <span>→</span></a>
+    </div>
+  </article>
+  <article class="overview-system-card">
+    <div class="system-card-icon green">▥</div>
+    <div>
+      <span class="eyebrow">SUBJECT ANALYSIS</span>
+      <h3>Subject-wise Risk Detection</h3>
+      <p>Identifies subjects where students are struggling.</p>
+      <a href="/analytics">View subject marks <span>→</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section-heading">
+  <div><span class="eyebrow">HOW IT WORKS</span><h2>A clear path from data to action</h2></div>
+</section>
+<div class="workflow-grid">
+  <article><span class="step">01</span><div class="feature-icon blue">⌁</div><h3>Collect</h3><p>Enter academic indicators, engagement measures and previous performance.</p></article>
+  <article><span class="step">02</span><div class="feature-icon purple">◎</div><h3>Analyse</h3><p>The selected ML model compares the student profile with learned patterns.</p></article>
+  <article><span class="step">03</span><div class="feature-icon green">✓</div><h3>Intervene</h3><p>Receive a category, confidence score, key factors and next-step guidance.</p></article>
+</div>
+
+<section class="info-grid">
+  <article class="info-card">
+    <span class="eyebrow">PROJECT OBJECTIVE</span>
+    <h2>Support timely academic decisions</h2>
+    <p>The platform helps educators recognize excellent, good, average, improving and at-risk performance so that support can be targeted effectively.</p>
+  </article>
+  <article class="info-card">
+    <span class="eyebrow">DATA MINING METHOD</span>
+    <h2>Multi-class classification</h2>
+    <p>Decision Tree, Random Forest and KNN models are compared using accuracy, precision, recall and F1-score. The strongest model is saved and used for predictions.</p>
+  </article>
+</section>
+{% endblock %}

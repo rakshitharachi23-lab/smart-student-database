@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Predict Student Performance{% endblock %}
+{% block breadcrumb %}Prediction workspace{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">STUDENT ASSESSMENT</span><h1>Predict academic performance</h1></div>
+  <a class="btn secondary" href="/records">View records</a>
+</div>
+
+<div class="prediction-layout">
+  <form class="card form-card" id="predictionForm">
+    <div class="form-section"><h3>Student information</h3><span>Identity and profile</span></div>
+    <div class="form-grid">
+      <label>Student ID <input name="student_id" required placeholder="e.g. STU-101"></label>
+      <label>Student name <small>Optional</small><input name="student_name" placeholder="Full name"></label>
+      <label>Age <input name="age" type="number" min="15" max="60" required value="18"></label>
+      <label>Gender <small>Optional</small><select name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+    </div>
+
+    <div class="form-section"><h3>Academic indicators</h3><span>Enter values out of 100</span></div>
+    <div class="form-grid">
+      <label>Attendance (%) <input name="attendance" type="number" min="0" max="100" required placeholder="85"></label>
+      <label>Internal assessment <input name="internal_marks" type="number" min="0" max="100" required placeholder="72"></label>
+      <label>Assignment marks <input name="assignment_marks" type="number" min="0" max="100" required placeholder="78"></label>
+      <label>Previous semester marks <input name="previous_marks" type="number" min="0" max="100" required placeholder="68"></label>
+      <label>Study hours per day <input name="study_hours" type="number" min="0" max="16" step="0.5" required placeholder="3"></label>
+      <label>Subjects with low grades <input name="low_grade_subjects" type="number" min="0" max="12" required placeholder="1"></label>
+      <label>Assignments completed <span>Out of 10 subjects</span><input name="completed_assignments" type="number" min="0" max="10" required placeholder="8"></label>
+      <label>Previous academic performance <input name="previous_performance" type="number" min="0" max="100" required placeholder="70"></label>
+    </div>
+    <div id="formError" class="form-error" role="alert"></div>
+    <button class="btn primary submit-button" type="submit">Analyse & predict <span>→</span></button>
+  </form>
+
+  <aside class="card result-card" id="resultCard">
+    <div class="empty-result" id="emptyResult">
+      <div class="radar-graphic"><span>◎</span></div>
+      <h3>Ready for analysis</h3>
+      <p>Complete the student indicators to generate a prediction and intervention guidance.</p>
+    </div>
+    <div class="prediction-result" id="predictionResult" hidden>
+      <span class="eyebrow">PREDICTED OUTCOME</span>
+      <div class="prediction-category" id="predictionCategory"></div>
+      <div class="confidence-row"><span>Model confidence</span><strong id="confidenceValue"></strong></div>
+      <div class="progress-track"><div id="confidenceBar"></div></div>
+      <h3>Important factors</h3>
+      <ul class="factor-list" id="factorList"></ul>
+      <h3>Suggested actions</h3>
+      <ul class="suggestion-list" id="suggestionList"></ul>
+      <div id="reportError" class="form-error" role="alert"></div>
+      <button class="btn secondary full" id="downloadReport" type="button">Download report ↓</button>
+    </div>
+  </aside>
+</div>
+{% endblock %}

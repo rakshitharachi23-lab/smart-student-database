@@ -1,0 +1,61 @@
+student_id,student_name,age,gender,attendance,internal_marks,assignment_marks,previous_marks,study_hours,low_grade_subjects,completed_assignments,previous_performance,performance_category
+STU-001,Aarav Kumar,18,Male,96,92,94,91,5.5,0,9,93,Excellent Performance
+STU-002,Meera Nair,19,Female,94,89,91,90,5.0,0,9,90,Excellent Performance
+STU-003,Rohan Das,18,Male,93,90,88,89,4.8,0,9,89,Excellent Performance
+STU-004,Ananya Rao,20,Female,97,94,93,92,6.0,0,10,94,Excellent Performance
+STU-005,Vihaan Shah,19,Male,91,87,90,88,4.5,0,8,88,Excellent Performance
+STU-006,Isha Patel,18,Female,95,91,92,90,5.2,0,9,92,Excellent Performance
+STU-007,Aditya Roy,21,Male,92,86,89,87,4.7,0,9,87,Excellent Performance
+STU-008,Kavya Iyer,19,Female,98,93,95,94,5.8,0,10,95,Excellent Performance
+STU-009,Siddharth Jain,20,Male,90,85,87,86,4.3,1,8,86,Excellent Performance
+STU-010,Nisha Gupta,18,Female,94,88,90,89,5.0,0,9,89,Excellent Performance
+STU-011,Arjun Menon,19,Male,88,81,83,80,3.8,1,8,82,Good Performance
+STU-012,Priya Singh,20,Female,86,78,82,79,3.5,1,7,80,Good Performance
+STU-013,Karan Bhat,18,Male,89,80,84,81,4.0,1,8,81,Good Performance
+STU-014,Divya Thomas,19,Female,87,79,81,80,3.7,1,7,79,Good Performance
+STU-015,Neel Kapoor,21,Male,84,76,80,78,3.2,1,7,78,Good Performance
+STU-016,Sana Ali,18,Female,90,82,85,83,4.1,1,8,83,Good Performance
+STU-017,Vikram Pillai,20,Male,85,77,79,80,3.4,1,7,79,Good Performance
+STU-018,Riya Bose,19,Female,88,83,81,82,3.9,1,8,82,Good Performance
+STU-019,Aman Verma,20,Male,83,75,78,77,3.1,1,7,77,Good Performance
+STU-020,Tara Sen,18,Female,86,80,82,78,3.6,1,7,80,Good Performance
+STU-021,Rahul Kumar,19,Male,78,68,72,70,2.8,2,6,70,Average Performance
+STU-022,Pooja Reddy,20,Female,80,70,74,72,3.0,2,6,72,Average Performance
+STU-023,Fahad Khan,18,Male,76,66,69,68,2.5,2,6,68,Average Performance
+STU-024,Lavanya Nair,21,Female,82,72,75,73,3.2,2,7,73,Average Performance
+STU-025,Yash Patel,19,Male,79,69,71,70,2.7,2,6,70,Average Performance
+STU-026,Alia Das,20,Female,77,67,70,69,2.6,2,6,69,Average Performance
+STU-027,Samir Paul,18,Male,81,71,73,72,3.0,2,6,71,Average Performance
+STU-028,Maya Joshi,19,Female,75,65,68,67,2.4,2,5,67,Average Performance
+STU-029,Dinesh Rao,21,Male,83,73,76,74,3.3,2,7,74,Average Performance
+STU-030,Zara Sheikh,20,Female,78,68,71,70,2.8,2,6,70,Average Performance
+STU-031,Om Prakash,19,Male,68,58,62,60,2.0,3,5,60,Needs Improvement
+STU-032,Kriti Malhotra,18,Female,70,60,64,62,2.2,3,5,62,Needs Improvement
+STU-033,Dev Sharma,20,Male,65,55,59,57,1.8,4,4,57,Needs Improvement
+STU-034,Nandini Roy,19,Female,72,62,65,63,2.3,3,5,63,Needs Improvement
+STU-035,Harsh Mehta,21,Male,67,57,61,59,1.9,4,4,59,Needs Improvement
+STU-036,Leena Dsouza,18,Female,69,59,63,61,2.1,3,5,61,Needs Improvement
+STU-037,Gaurav Singh,20,Male,64,54,58,56,1.7,4,4,56,Needs Improvement
+STU-038,Simran Kaur,19,Female,71,61,64,62,2.2,3,5,62,Needs Improvement
+STU-039,Rakesh Babu,21,Male,66,56,60,58,1.8,4,4,58,Needs Improvement
+STU-040,Esha Jain,18,Female,73,63,66,64,2.4,3,5,64,Needs Improvement
+STU-041,Mohit Sethi,20,Male,52,42,48,45,1.2,5,3,45,At Academic Risk
+STU-042,Heena Mirza,19,Female,55,45,50,48,1.4,5,3,48,At Academic Risk
+STU-043,Rajat Kapoor,21,Male,48,38,44,41,1.0,6,3,41,At Academic Risk
+STU-044,Tanya Roy,18,Female,58,48,52,50,1.5,5,4,50,At Academic Risk
+STU-045,Akhil Nair,20,Male,50,40,46,43,1.1,6,3,43,At Academic Risk
+STU-046,Sonal Gupta,19,Female,54,44,49,47,1.3,5,3,47,At Academic Risk
+STU-047,Varun Das,21,Male,46,35,41,39,0.8,7,2,39,At Academic Risk
+STU-048,Pari Shah,18,Female,57,47,51,49,1.6,5,4,49,At Academic Risk
+STU-049,Kunal Mishra,20,Male,49,39,45,42,1.0,6,3,42,At Academic Risk
+STU-050,Rhea George,19,Female,56,46,53,51,1.4,5,3,51,At Academic Risk
+STU-051,Irfan Ali,18,Male,84,74,77,76,3.0,1,7,76,Good Performance
+STU-052,Bhavya Mehta,20,Female,74,64,67,66,2.4,3,5,66,Needs Improvement
+STU-053,Nikhil Rao,19,Male,61,51,55,53,1.6,4,4,53,Needs Improvement
+STU-054,Shruti Jain,21,Female,93,84,86,85,4.4,0,8,85,Excellent Performance
+STU-055,Deepak Bose,18,Male,80,70,72,71,2.9,2,6,71,Average Performance
+STU-056,Janvi Patel,20,Female,53,43,47,45,1.2,6,3,45,At Academic Risk
+STU-057,Suresh Iyer,19,Male,87,77,80,79,3.5,1,7,79,Good Performance
+STU-058,Madhuri Sen,21,Female,69,58,61,60,2.0,3,5,60,Needs Improvement
+STU-059,Karthik Das,18,Male,76,66,69,68,2.5,2,6,68,Average Performance
+STU-060,Shreya Pillai,20,Female,91,86,88,87,4.6,0,8,87,Excellent Performance

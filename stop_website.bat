@@ -1,0 +1,2 @@
+@echo off
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$p=Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'pythonw.exe' -or $_.Name -eq 'python.exe') -and ($_.CommandLine -like '*app.py*' -or $_.CommandLine -like '*run_public_tunnel.py*') }; foreach($x in $p){Stop-Process -Id $x.ProcessId -Force}; $t=Get-CimInstance Win32_Process -Filter \"Name = 'cloudflared.exe'\" | Where-Object { $_.CommandLine -like '*tunnel --url https://localhost:5000*' }; foreach($x in $t){Stop-Process -Id $x.ProcessId -Force}"

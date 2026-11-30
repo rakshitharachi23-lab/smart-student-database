@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Academic Analytics{% endblock %}
+{% block breadcrumb %}Analytics dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">PERFORMANCE INSIGHTS</span><h1>Academic analytics</h1></div>
+  <span class="sample-badge large">Demonstration data</span>
+</div>
+<div class="summary-grid">
+  <article class="metric-card"><span class="metric-icon blue">≡</span><div><small>Students analysed</small><strong id="studentCount">—</strong></div></article>
+  <article class="metric-card"><span class="metric-icon purple">⌁</span><div><small>Average marks</small><strong id="averageMarks">—</strong></div></article>
+  <article class="metric-card"><span class="metric-icon green">◎</span><div><small>Average attendance</small><strong id="averageAttendance">—</strong></div></article>
+  <article class="metric-card"><span class="metric-icon red">!</span><div><small>At-risk students</small><strong id="atRiskCount">—</strong></div></article>
+  <article class="metric-card"><span class="metric-icon blue">✓</span><div><small>Assignments completed</small><strong id="assignmentCompletion">—</strong></div></article>
+</div>
+<section class="performance-overview card">
+  <div class="card-title"><div><span>Student performance</span><h3>Academic status distribution</h3></div></div>
+  <div class="performance-category-grid" id="performanceCategoryGrid"></div>
+</section>
+<div class="chart-grid">
+  <article class="card chart-card"><div class="card-title"><div><span>Distribution</span><h3>Student performance</h3></div></div><canvas id="distributionChart"></canvas></article>
+  <article class="card chart-card"><div class="card-title"><div><span>Correlation</span><h3>Attendance vs internal marks</h3></div></div><canvas id="scatterChart"></canvas></article>
+  <article class="card chart-card subject-chart-card"><div class="card-title"><div><span>Subject-wise Risk Detection</span><h3>Average marks by subject</h3></div></div><canvas id="subjectChart"></canvas></article>
+  <article class="card chart-card"><div class="card-title"><div><span>Engagement</span><h3>Study hours vs performance</h3></div></div><canvas id="studyChart"></canvas></article>
+  <article class="card chart-card"><div class="card-title"><div><span>Intervention</span><h3>At-risk overview</h3></div></div><canvas id="riskChart"></canvas></article>
+  <article class="card chart-card model-card"><div class="card-title"><div><span>Evaluation</span><h3>Model comparison</h3></div></div><div id="modelMetrics"></div></article>
+</div>
+{% endblock %}

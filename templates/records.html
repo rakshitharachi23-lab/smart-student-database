@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Student Records{% endblock %}
+{% block breadcrumb %}Student records{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">STUDENT DIRECTORY</span><h1>Student records</h1></div>
+  <div class="total-students-card" aria-live="polite">
+    <span class="total-students-icon">≡</span>
+    <div><small>Total students</small><strong id="totalStudents">0</strong></div>
+  </div>
+</div>
+<section class="card table-card">
+  <form class="student-add-form" id="studentAddForm">
+    <label>Student ID<input name="student_id" required placeholder="e.g. STU-061"></label>
+    <label>Student Name<input name="student_name" required placeholder="Enter student name"></label>
+    <button class="btn primary" type="submit">Add student</button>
+  </form>
+  <div class="table-toolbar">
+    <label class="search-box">⌕ <input id="recordSearch" placeholder="Search student name or ID"></label>
+    <select id="categoryFilter"><option value="">All categories</option></select>
+    <select id="sortRecords"><option value="previous_marks-desc">Highest marks</option><option value="previous_marks-asc">Lowest marks</option><option value="attendance-desc">Attendance: high to low</option><option value="attendance-asc">Attendance: low to high</option></select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Attendance</th><th>Internal</th><th>Assignments</th><th>Previous marks</th><th>Performance</th><th>Subjects to improve</th><th>Action</th></tr></thead>
+      <tbody id="recordsTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card history-card">
+  <div class="card-title"><div><span>Recent activity</span><h3>Prediction history</h3></div></div>
+  <div id="historyList" class="history-list"></div>
+</section>
+{% endblock %}

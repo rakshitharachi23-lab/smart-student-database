@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.joblib
+student_predictions.db
+certs/*.key
+cards.cookies
+cloudflared.exe
+cloudflared.log
+public_link.txt

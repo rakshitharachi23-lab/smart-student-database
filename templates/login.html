@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Scholar Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <aside class="login-visual">
+      <span class="eyebrow">SMART STUDENT PLATFORM</span>
+      <h2>Turn academic data into <span>timely support.</span></h2>
+      <p>Monitor performance, identify at-risk learners and guide every student toward improvement.</p>
+      <div class="login-feature"><b>01</b><div><strong>Predict performance</strong><small>Machine-learning academic insights</small></div></div>
+      <div class="login-feature"><b>02</b><div><strong>Track student progress</strong><small>Records and live performance analytics</small></div></div>
+      <div class="login-orb"></div>
+    </aside>
+    <div class="login-panel">
+    <div class="login-brand">
+      <span class="brand-mark">S</span>
+      <div><strong>Scholar</strong><small>Academic Analytics</small></div>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" type="button" data-tab="login">Sign in</button>
+      <button class="auth-tab" type="button" data-tab="register">Create new user</button>
+    </div>
+    {% if error %}<div class="form-error auth-error">{{ error }}</div>{% endif %}
+
+    <form class="login-form auth-form active" id="loginForm" method="post" action="/login" data-form="login">
+      <input type="hidden" name="action" value="login">
+      <div class="login-copy">
+        <span class="eyebrow">SECURE ACCESS</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage student records and academic predictions.</p>
+      </div>
+      <label>Username<input name="username" autocomplete="username" required placeholder="Enter username"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+      <button class="btn primary login-button" type="submit">Sign in <span>→</span></button>
+    </form>
+
+    <form class="login-form auth-form" id="registerForm" method="post" action="/login" data-form="register">
+      <input type="hidden" name="action" value="register">
+      <div class="login-copy">
+        <span class="eyebrow">NEW ACCOUNT</span>
+        <h1>Create account</h1>
+        <p>Create a local account to access the academic analytics platform.</p>
+      </div>
+      <label>Full name<input name="full_name" autocomplete="name" required placeholder="Enter full name" value="{{ full_name or '' }}"></label>
+      <label>Username<input name="username" autocomplete="username" required minlength="3" placeholder="Choose a username" value="{{ entered_username or '' }}"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Create a password"></label>
+      <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" required minlength="6" placeholder="Repeat your password"></label>
+      <button class="btn primary login-button" type="submit">Create user <span>→</span></button>
+    </form>
+    <div class="demo-login">Demo: <strong>admin</strong> / <strong>admin123</strong></div>
+    </div>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll(".auth-tab");
+    const forms = document.querySelectorAll(".auth-form");
+    function showTab(name) {
+      tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === name));
+      forms.forEach(form => form.classList.toggle("active", form.dataset.form === name));
+    }
+    tabs.forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
+    showTab("{{ active_tab or 'login' }}");
+  </script>
+</body>
+</html>

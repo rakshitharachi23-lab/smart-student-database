@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Student Analytics{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">S</span>
+      <span><strong>Scholar</strong><small>Analytics</small></span>
+    </a>
+    <nav>
+      <a href="/" class="{% if request.path == '/' %}active{% endif %}"><span>⌂</span>Overview</a>
+      <a href="/predict" class="{% if request.path == '/predict' %}active{% endif %}"><span>◎</span>Prediction</a>
+      <a href="/analytics" class="{% if request.path == '/analytics' %}active{% endif %}"><span>▥</span>Analytics</a>
+      <a href="/records" class="{% if request.path == '/records' %}active{% endif %}"><span>≡</span>Student Records</a>
+      <a href="/teacher" class="{% if request.path == '/teacher' %}active{% endif %}"><span>◉</span>Teacher Panel</a>
+      <a href="/about" class="{% if request.path == '/about' %}active{% endif %}"><span>ⓘ</span>About Project</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="status-dot"></span>
+      <div><strong>ML System Online</strong><small>Model ready</small></div>
+    </div>
+  </aside>
+
+  <main class="main-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">{% block breadcrumb %}Overview{% endblock %}</div>
+      <div class="top-actions">
+        <span class="sample-badge">Synthetic dataset</span>
+        <button type="button" class="logout-link" id="shareWhatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp">◫</button>
+        <div class="account-display" title="Signed in as {{ session.get('username', 'User') }}">
+          <div class="avatar">{{ session.get('username', 'U')[:1]|upper }}</div>
+          <span class="account-username">{{ session.get('username', 'User') }}</span>
+        </div>
+        <a class="logout-link" href="/logout" title="Log out">⏻</a>
+      </div>
+    </header>
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

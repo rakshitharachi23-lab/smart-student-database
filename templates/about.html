@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}About the Project{% endblock %}
+{% block breadcrumb %}About project{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">SYSTEM OVERVIEW</span><h1>About this project</h1></div></div>
+<div class="about-grid">
+  <article class="card about-card"><span class="feature-icon blue">⌁</span><h2>Data mining concepts</h2><p>Data cleaning, preprocessing, feature encoding, model training and model evaluation are used to identify patterns in academically relevant student indicators.</p></article>
+  <article class="card about-card"><span class="feature-icon purple">◎</span><h2>Multi-class classification</h2><p>The target has five ordered outcome categories: excellent, good, average, needs improvement and at academic risk. The model chooses the category with the strongest learned probability.</p></article>
+  <article class="card about-card"><span class="feature-icon green">S</span><h2>Scikit-learn workflow</h2><p>Pandas loads the dataset, pipelines handle missing values and encoding, and Scikit-learn compares three classifiers before selecting the strongest F1 result.</p></article>
+  <article class="card about-card"><span class="feature-icon orange">△</span><h2>Limitations</h2><p>The bundled dataset is synthetic and intended for demonstration. Production use requires a properly governed, institution-approved labelled dataset and regular bias, drift and accuracy reviews.</p></article>
+</div>
+<section class="workflow-wide card">
+  <span class="eyebrow">MACHINE LEARNING WORKFLOW</span>
+  <div class="workflow-line"><div><b>1</b><span>Data collection</span></div><i></i><div><b>2</b><span>Preprocessing</span></div><i></i><div><b>3</b><span>Model training</span></div><i></i><div><b>4</b><span>Evaluation</span></div><i></i><div><b>5</b><span>Deployment</span></div></div>
+</section>
+<section class="info-grid">
+  <article class="info-card"><span class="eyebrow">FUTURE ENHANCEMENTS</span><h2>Build toward a complete early-warning platform</h2><p>Add authenticated roles, MySQL storage, real institutional integration, explainable AI reports, automated alerts and longitudinal student progress tracking.</p></article>
+  <article class="info-card"><span class="eyebrow">ETHICAL USE</span><h2>Decision support, not a final judgment</h2><p>Predictions should support qualified educators and should not replace professional judgment or determine disciplinary or exclusionary actions.</p></article>
+</section>
+{% endblock %}

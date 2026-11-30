@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Teacher Monitoring Panel{% endblock %}
+{% block breadcrumb %}Teacher monitoring panel{% endblock %}
+{% block content %}
+<div class="page-heading teacher-heading">
+  <div><span class="eyebrow">TEACHER WORKSPACE</span><h1>Student monitoring</h1></div>
+  <button class="btn primary" id="openCsvUpload" type="button">Upload CSV</button>
+</div>
+
+<div class="teacher-summary">
+  <article class="teacher-stat"><span class="metric-icon blue">≡</span><div><small>All students</small><strong id="teacherTotal">0</strong></div></article>
+  <article class="teacher-stat"><span class="metric-icon red">!</span><div><small>High risk</small><strong id="teacherRisk">0</strong></div></article>
+  <article class="teacher-stat warning-stat"><span class="metric-icon red">△</span><div><small>Early warnings</small><strong id="teacherWarning">0</strong></div></article>
+  <article class="teacher-stat"><span class="metric-icon purple">◷</span><div><small>Need improvement</small><strong id="teacherNeeds">0</strong></div></article>
+  <article class="teacher-stat"><span class="metric-icon green">✓</span><div><small>Stable or excellent</small><strong id="teacherStable">0</strong></div></article>
+</div>
+<section class="card early-warning-banner">
+  <div>
+    <span class="eyebrow">EARLY WARNING SYSTEM</span>
+    <h2>Intervene before performance declines</h2>
+  </div>
+  <p>Uses attendance, internal marks and weak-subject indicators. Demonstration rules only.</p>
+</section>
+
+<section class="card teacher-table-card">
+  <div class="teacher-toolbar">
+    <label class="search-box">⌕ <input id="teacherSearch" placeholder="Search USN or student name"></label>
+    <div class="risk-tabs" role="group" aria-label="Filter students">
+      <button type="button" class="risk-tab active" data-filter="all">All students</button>
+      <button type="button" class="risk-tab" data-filter="risk">High-risk only</button>
+      <button type="button" class="risk-tab" data-filter="warning">Early warnings</button>
+      <button type="button" class="risk-tab" data-filter="needs">Needs improvement</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="teacher-table">
+      <thead>
+        <tr>
+          <th>USN / Student</th>
+          <th>Attendance</th>
+          <th>Overall</th>
+          <th>Early warning</th>
+          <th>Risk status</th>
+          <th>Weak subjects</th>
+          <th>Monitoring</th>
+        </tr>
+      </thead>
+      <tbody id="teacherTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<dialog id="csvDialog" class="csv-dialog">
+  <form id="csvUploadForm" class="csv-upload-form">
+    <div class="csv-dialog-heading">
+      <div><span class="eyebrow">BULK IMPORT</span><h2>Upload student CSV</h2></div>
+      <button type="button" id="closeCsvUpload" class="dialog-close" aria-label="Close">×</button>
+    </div>
+    <p>Required columns: <strong>Student ID / USN</strong> and <strong>Student Name / Name</strong>. Optional: Attendance, Internal Marks, Assignment Marks, Previous Marks, Completed Assignments, and subject-mark columns.</p>
+    <label class="csv-drop"><input type="file" id="csvFile" accept=".csv,text/csv" required><span>Choose CSV file</span></label>
+    <div id="csvUploadMessage" class="csv-upload-message" aria-live="polite"></div>
+    <button class="btn primary" type="submit">Import records</button>
+  </form>
+</dialog>
+{% endblock %}
