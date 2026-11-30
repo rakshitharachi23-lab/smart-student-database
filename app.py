@@ -52,10 +52,16 @@ def init_db():
                 created_at TEXT NOT NULL
             )"""
         )
-        if conn.execute("SELECT COUNT(*) FROM users WHERE username = ?", (DEMO_USERNAME,)).fetchone()[0] == 0:
+        demo_user = conn.execute("SELECT id FROM users WHERE username = ?", (DEMO_USERNAME,)).fetchone()
+        if demo_user is None:
             conn.execute(
                 "INSERT INTO users (full_name, username, password_hash, created_at) VALUES (?, ?, ?, ?)",
                 ("Demo Administrator", DEMO_USERNAME, generate_password_hash(DEMO_PASSWORD), datetime.now().isoformat()),
+            )
+        else:
+            conn.execute(
+                "UPDATE users SET password_hash = ? WHERE id = ?",
+                (generate_password_hash(DEMO_PASSWORD), demo_user[0]),
             )
         conn.execute(
             """CREATE TABLE IF NOT EXISTS predictions (
